@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,tr,th,td{
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+     <!-- Add User Button -->
+     <button id="addUserBtn">Add User</button>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Password</th>
+        <tr>
+            <% for ( user of users) {%>
+                <tr>
+                    <td><%= user.id%></td>
+                    <td><%= user.username%></td>
+                    <td><%= user.email%></td>
+                    <td><%= user.password%></td>
+                    <td>
+                        <form method="get" action="/user/<%=user.id%>/edit">
+                            <button>Edit Username</button>    
+                        </form>
+                    </td>
+                    <td>
+                        <form method="get" action="/user/<%=user.id%>/delete">
+                            <button>Delete User</button>    
+                        </form>
+                    </td>
+                </tr>
+            <% } %>
+    </table>
+    <!-- Add User Form (Initially Hidden) -->
+    <div id="addUserForm" style="display: none;">
+        <form method="post" action="/user/add">
+            <!-- Username Input -->
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br>
+
+            <!-- Email Input -->
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+
+            <!-- Password Input -->
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br>
+
+            <!-- Submit Button -->
+            <input type="submit" value="Register">
+        </form>
+    </div>
+    <script>
+        // JavaScript to toggle the display of the Add User form
+        document.getElementById('addUserBtn').addEventListener('click', function() {
+            document.getElementById('addUserForm').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
